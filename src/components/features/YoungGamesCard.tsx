@@ -1,0 +1,5 @@
+import { Gamepad2,ArrowUpRight } from 'lucide-react';
+import { useSiteSettings } from '@/hooks/useCms';
+import { useApp } from '@/contexts/AppContext';
+import { safeUrl } from '@/lib/api';
+export default function YoungGamesCard(){const {data}=useSiteSettings();const {t,language}=useApp();if(data?.young_games_enabled==='no')return null;const lang=language==='ar'?'ar':'en';const title=String(data?.[`young_games_title_${lang}`]||t('منصة ألعاب براعم الابتكار','Young Innovators gaming platform'));const description=String(data?.[`young_games_description_${lang}`]||'');const image=safeUrl(String(data?.young_games_image||''));return <article className="young-games-card">{image?<img src={image} alt={title} loading="lazy"/>:<Gamepad2 size={48} aria-hidden="true"/>}<div><h2>{title}</h2>{description&&<p className="long-copy">{description}</p>}<a className="site-button secondary" href={safeUrl(String(data?.young_games_url||'https://seeds-of-innovation.netlify.app/'))} target="_blank" rel="noopener noreferrer">{t('العب الآن','Play now')}<ArrowUpRight size={18}/><span className="sr-only">{t('يفتح في تبويب جديد','Opens in a new tab')}</span></a></div></article>;}
