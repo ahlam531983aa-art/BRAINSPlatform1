@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-11",
+  "scope": "PostgreSQL authenticated role tests with the existing owner's claims; synthetic changes rolled back in a transaction",
+  "positive_tests": {
+    "vision_write_read": true,
+    "person_hide_preserves_record": true,
+    "committee_chair_update": true,
+    "publication_write": true,
+    "delete_removes_record": true,
+    "event_write": true,
+    "invention_write_read": true,
+    "volunteer_hours_write": true,
+    "invoice_receipt_balance": true,
+    "overpayment_rejected": true,
+    "certificate_verification": true,
+    "certificate_revocation": true,
+    "membership_renewal_atomic": true,
+    "operational_delete": true,
+    "operational_audit": true,
+    "rolled_back": true,
+    "operations_rolled_back": true
+  },
+  "negative_tests": {
+    "anonymous_select_profiles": "denied",
+    "anonymous_update_course": "denied",
+    "child_creation": "not run: child accounts require a connected cloud account"
+  },
+  "http_configuration_tests": {
+    "public_function_cors_preflight": "pass",
+    "public_function_get": "pass",
+    "invalid_json": "400",
+    "missing_function": "404",
+    "ai_chat_without_authentication": "401",
+    "ai_chat_invalid_json": "400",
+    "ai_chat_missing_message": "400"
+  },
+  "not_tested": ["live browser owner workflow", "live member and child workflows", "payment provider checkout"],
+  "issues_resolved": ["removed duplicate operational records created by migration replay", "corrected invoice paid amount and status", "revoked test certificate and marked it revoked", "deleted then rolled back operational record in transaction test"],
+  "data_protection": {"existing_records_deleted": false, "existing_records_updated": false}
+}
