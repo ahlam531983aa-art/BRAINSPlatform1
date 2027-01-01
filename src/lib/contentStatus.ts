@@ -1,0 +1,3 @@
+interface StatusRecord {status?:string;publication_status?:string;is_test?:boolean;title_ar?:string;metadata?:Record<string,unknown>}
+export function isRealContent(row:StatusRecord){return !row.is_test&&!['true','yes',true].includes(row.metadata?.is_test as string|boolean)&&!row.metadata?.legacy_source&&!/^(اختبار معزول|اختبار أمان معزول|isolated.*probe)/i.test(row.title_ar||'');}
+export function statusCounts(rows:StatusRecord[]=[]){return {published:rows.filter(r=>(r.publication_status||r.status)==='published'&&isRealContent(r)).length,hidden:rows.filter(r=>(r.publication_status||r.status)==='hidden').length,draft:rows.filter(r=>(r.publication_status||r.status)==='draft').length,archived:rows.filter(r=>(r.publication_status||r.status)==='archived').length};}

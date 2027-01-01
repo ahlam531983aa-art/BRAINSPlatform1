@@ -1,0 +1,7 @@
+export interface SiteSection { id:string; title_ar:string; title_en:string; path:string; source:'route'|'home'|'custom'; sort_order:number; visible:boolean; in_menu:boolean; on_home:boolean; archived:boolean; route_active?:boolean; body:string; image_url:string }
+export interface ManagedPerson {id:string;user_id:string;group_key:'board'|'credits';name:string;position:string;bio:string;image_url:string;sort_order:number;published:boolean}
+export interface YoungChild {id:string;user_id:string;name:string;name_en:string;image_url:string;age:number|null;country:string;honorary_title:string;bio:string;talents:string;interests:string;skills:string;guardian_consent:boolean;published:boolean;featured:boolean;sort_order:number}
+export type WorkKind='story'|'book'|'game'|'app'|'video'|'design'|'project'|'document'|'participation'|'award';
+export interface YoungAsset {id?:string;asset_id?:string;label:string;mime_type:string;url:string;bucket:string;path:string;sort_order:number}
+export interface YoungWork {id:string;child_id:string;title:string;kind:WorkKind;category:string;description:string;cover_url:string;event_id:string|null;work_date:string|null;granting_body:string;featured:boolean;published:boolean;sort_order:number;created_at?:string;brains_young_assets?:YoungAsset[];events?:{title_ar:string;date:string|null}}
+export interface PermissionAccount {id:string;email:string;username:string;fullNameAr?:string;fullNameEn?:string;phone?:string;role:string;is_active:boolean;title:string;permissions:Record<string,string[]>;deleted_at?:string|null}

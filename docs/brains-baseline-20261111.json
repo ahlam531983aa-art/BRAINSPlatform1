@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-11",
+  "purpose": "Non-destructive inventory before this session; not a database or media backup",
+  "backend": "https://lpcyvvuyakgnmkjulpcy.backend.onspace.ai",
+  "counts": {"owners": 1, "members": 0, "events": 2, "courses": 5, "researchers": 0, "cms_items": 3},
+  "preserved": ["Existing owner identity and password", "Original public section order and approved copy", "Existing database records", "Existing storage files", "Legacy source files and local browser records"],
+  "original_assets": {
+    "hero_image": "https://lpcyvvuyakgnmkjulpcy.backend.onspace.ai/storage/v1/object/public/brains-files/cms/8752754e-1916-46ba-84e5-647a18d716ef/5ee7403f-05d0-46d5-b49b-a807cbb2ab98.png",
+    "award_image": "https://lpcyvvuyakgnmkjulpcy.backend.onspace.ai/storage/v1/object/public/brains-files/cms/8752754e-1916-46ba-84e5-647a18d716ef/01fa30db-107d-4993-9040-26c6dd241ea4.png"
+  },
+  "restore": "Database rollback and automatic backups are not available in this workspace. Use /admin/backup to export official records and download storage media separately. This file is an inventory only."
+}

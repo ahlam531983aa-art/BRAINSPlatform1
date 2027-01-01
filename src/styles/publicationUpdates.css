@@ -1,0 +1,25 @@
+/* Matte knowledge shelves and the author signature immediately above copyright. */
+.brains-site .footer-credits { border-top: 1px solid hsl(var(--border)); padding-block: 32px; }
+.brains-site .footer-credits h2 { color: hsl(var(--foreground)); font-size: 24px; margin-bottom: 24px; }
+.footer-credits-grid { display: grid; gap: 24px; }
+.brains-site .footer-credits .managed-person-card { display: grid; grid-template-columns: 80px minmax(0,1fr); gap: 24px; align-items: start; padding: 24px; background: hsl(var(--card)); color: hsl(var(--foreground)); border: 1px solid hsl(var(--border)); border-radius: 16px; box-shadow: 0 8px 24px hsl(var(--foreground) / .04); }
+.brains-site .footer-credits .managed-person-card > img, .footer-credits .person-placeholder { width: 80px; height: 80px; border-radius: 16px; object-fit: cover; }
+.brains-site .footer-credits .managed-person-card h3 { color: hsl(var(--foreground)); font-size: 22px; margin: 0 0 8px; }
+.brains-site .footer-credits .managed-person-card p { color: hsl(var(--foreground)); font-size: 16px; line-height: 1.8; }
+.brains-site .footer-credits .person-position { color: hsl(var(--primary)); font-weight: 600; }
+.brains-site .footer-credits .site-link { color: hsl(var(--primary)); min-height: 44px; }
+.publication-lane { padding: 24px 0 32px; border-top: 1px solid hsl(var(--border)); }
+.publication-lane-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.publication-lane-heading h3 { font-size: 24px; margin: 8px 0; color: hsl(var(--foreground)); }
+.publication-lane-heading p { font-size: 16px; line-height: 1.6; color: hsl(var(--foreground)); }
+.publication-lane-count { color: hsl(var(--primary)); font-size: 16px; font-weight: 600; }
+.publication-source-grid { display: grid; gap: 24px; }
+.publication-empty { padding: 24px; border-inline-start: 4px solid hsl(var(--primary)); background: hsl(var(--muted)); border-radius: 8px; color: hsl(var(--foreground)); font-size: 16px; }
+.research-source-heading { display: flex; align-items: center; gap: 12px; padding: 24px; background: hsl(var(--primary) / .08); color: hsl(var(--primary)); font-weight: 600; }
+.brains-site .home-publications .content-card h2 { font-size: 22px; }
+.home-publications .content-card { transition: transform 180ms, opacity 180ms; }
+.home-publications .content-card:hover { transform: translateY(-2px); }
+.home-publications a:focus-visible, .footer-credits button:focus-visible { outline: 3px solid hsl(var(--ring)); outline-offset: 4px; }
+@media(min-width:640px) { .publication-source-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .footer-credits-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(min-width:1024px) { .publication-source-grid { grid-template-columns: 1.25fr 1fr 1fr; } .footer-credits-grid:has(> :only-child) { grid-template-columns: minmax(0,960px); } }
+@media(prefers-reduced-motion:reduce) { .home-publications .content-card { transition: none; } .home-publications .content-card:hover { transform: none; } }

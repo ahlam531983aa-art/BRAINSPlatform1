@@ -1,0 +1,7 @@
+import { useQuery } from '@tanstack/react-query';
+import { checked,supabase,safeUrl } from '@/lib/api';
+import { Link } from 'react-router-dom';
+import { useApp } from '@/contexts/AppContext';
+import { OFFICIAL_CONTACT } from '@/constants/official';
+import logo from '@/assets/brains-logo.jpeg';
+export default function ShuaaNoor(){const {t}=useApp();const credits=useQuery({queryKey:['cms','public-credits'],queryFn:async()=>checked(await supabase.rpc('brains_public_credits')) as {id:string;bio:string;image_url:string}[],refetchInterval:30000});return <main id="main-content" className="brains-site site-container collection-page"><article className="editor-panel"><img src={logo} alt="BRAINS" width="96" height="96"/><h1>{t('إعداد وبرمجة: شعاع نور','Development: Shuaa Noor')}</h1><p className="long-copy">{t('صفحة التعريف باسم الإعداد والبرمجة لموقع الجمعية البحرينية للباحثين والمخترعين.','Development credit for the Bahrain Society of Researchers and Inventors website.')}</p>{credits.data?.filter(p=>p.bio||p.image_url).map(p=><section key={p.id}>{p.image_url&&<img src={safeUrl(p.image_url)} alt={t('شعاع نور','Shuaa Noor')} className="file-thumbnail"/>}{p.bio&&<p className="long-copy">{p.bio}</p>}</section>)}<p>{t('للتواصل بشأن الموقع، يرجى مراسلة الجمعية.','For website inquiries, please contact the society.')}</p><a href={`mailto:${OFFICIAL_CONTACT.contact_email}`}>{OFFICIAL_CONTACT.contact_email}</a><p><Link className="site-button secondary" to="/">{t('العودة للرئيسية','Back to home')}</Link></p></article></main>;}

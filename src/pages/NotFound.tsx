@@ -1,0 +1,4 @@
+import { Link } from 'react-router-dom';
+import { useApp } from '@/contexts/AppContext';
+import logo from '@/assets/brains-logo.jpeg';
+export default function NotFound(){const {t}=useApp();return <main id="main-content" className="brains-site min-h-screen flex items-center justify-center bg-background p-8"><div className="text-center max-w-xl"><img src={logo} alt="BRAINS" width="112" height="112" className="mx-auto mb-6"/><p className="text-7xl font-bold text-primary mb-4">404</p><h1 className="text-2xl font-bold mb-4">{t('الصفحة غير موجودة','Page not found')}</h1><p className="mb-6">{t('هذا المسار غير موجود في موقع الجمعية البحرينية للباحثين والمخترعين.','This route does not exist on the Bahrain Society of Researchers and Inventors website.')}</p><Link to="/" className="site-button primary">{t('العودة للرئيسية','Back to home')}</Link></div></main>;}

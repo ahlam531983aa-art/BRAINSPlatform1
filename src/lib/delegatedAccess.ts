@@ -1,0 +1,2 @@
+export function resourceForPath(path:string):string|null{if(path.startsWith('/admin/records/'))return path.split('/')[3]||null;if(path.startsWith('/admin/content/'))return 'cms_items';return ({'/admin/events':'events','/admin/registrations':'event_registrations','/admin/members':'members'} as Record<string,string>)[path]||null;}
+export function delegatedPathAllowed(path:string,permissions:Record<string,string[]>){const resource=resourceForPath(path);return Boolean(resource&&permissions[resource]?.includes('select'));}
