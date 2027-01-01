@@ -1,0 +1,14 @@
+import { useApp } from '@/contexts/AppContext';
+import { useQuery } from '@tanstack/react-query';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { getGuardianConsents } from '@/lib/consents';
+import { CONSENT_SCOPES } from '@/lib/youngValidation';
+import { checked,supabase } from '@/lib/api';
+import { useCmsMutation } from '@/hooks/useCms';
+import ConsentDocument from '@/components/features/ConsentDocument';
+import QueryState from '@/components/features/QueryState';
+const schema=z.object({reason:z.string().trim().min(2,'سبب سحب الموافقة مطلوب').max(4000)});
+interface Props {childId:string;name:string}
+export default function GuardianConsentHistory({childId,name}:Props){const {t,language}=useApp();const query=useQuery({queryKey:['cms','consents',childId],queryFn:()=>getGuardianConsents(childId),refetchInterval:15000});const form=useForm<z.infer<typeof schema>>({resolver:zodResolver(schema),defaultValues:{reason:''}});const revoke=useCmsMutation((v:z.infer<typeof schema>)=>supabase.rpc('brains_revoke_consent',{child:childId,reason:v.reason}).then(checked),()=>form.reset());return <section className="consent-panel"><h2>{t('سجل الموافقات الخاص: ','Private consent history: ')}{name}</h2><p>{t('التاريخ والنطاق والمستند متاحة للمالك فقط. يُخفي سحب الموافقة ملف الطفل وأعماله عن الزوار دون حذفها.','Consent dates, scopes and documents are owner-only. Revoking consent hides the child and their work without deleting records.')}</p><QueryState loading={query.isLoading} error={query.error} empty={!query.data?.length}><div className="consent-history">{query.data?.map(record=><article key={record.id}><h3>{t(record.granted?'موافقة نشر':'سحب موافقة',record.granted?'Publication consent':'Consent revoked')} — {record.guardian_name}</h3><p>{t('تاريخ الموافقة: ','Consent date: ')}{new Date(`${record.agreed_on}T12:00:00`).toLocaleDateString(language==='ar'?'ar-BH':'en-BH')}</p><p>{t('نطاق النشر: ','Publication scopes: ')}{record.scopes.map(s=>t(CONSENT_SCOPES.find(c=>c.value===s)?.label||s,({profile:'Profile',photo:'Photo',works:'Work'} as Record<string,string>)[s]||s)).join('، ')}</p><p>{t('سُجلت في: ','Recorded on: ')}{new Date(record.created_at).toLocaleString(language==='ar'?'ar-BH':'en-BH')}</p>{record.notes&&<p>{record.notes}</p>}{record.document_path&&<ConsentDocument path={record.document_path}/>}</article>)}</div></QueryState>{query.data?.[0]?.granted&&<form className="admin-form mt-4" onSubmit={form.handleSubmit(v=>revoke.mutate(v))}><label>{t('سبب سحب الموافقة','Reason for revocation')}<input {...form.register('reason')}/>{form.formState.errors.reason&&<span className="field-error">{t('سبب سحب الموافقة مطلوب','A revocation reason is required')}</span>}</label><button type="submit" className="btn-outline" disabled={revoke.isPending}>{t('تسجيل السحب وإخفاء الملف','Record revocation and hide profile')}</button></form>}</section>;}
