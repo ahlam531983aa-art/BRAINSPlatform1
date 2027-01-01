@@ -222,14 +222,6 @@ export const MOCK_AWARDS: Award[] = [
     nameEn: "Best Scientific Research Award",
     category: "البحث العلمي",
     cycle: "2025",
-
-
-
-
-
-
-
-
     status: "open",
     applications: 23,
     deadline: "2025-08-31",
@@ -250,16 +242,6 @@ export const MOCK_AWARDS: Award[] = [
   },
   {
     id: "a3",
-
-
-
-
-
-
-
-
-
-
     nameAr: "جائزة الباحث الشاب",
     nameEn: "Young Researcher Award",
     category: "الباحثون",
@@ -280,16 +262,6 @@ export const MOCK_AWARDS: Award[] = [
     applications: 55,
     deadline: "2024-12-31",
     prize: "10,000 دينار بحريني",
-
-
-
-
-
-
-
-
-
-
     description: "أعلى جوائز الجمعية للاختراعات المتميزة",
   },
 ];
@@ -300,14 +272,6 @@ export const MOCK_COMMITTEES: Committee[] = [
     nameAr: "اللجنة العلمية",
     nameEn: "Scientific Committee",
     type: "علمية",
-
-
-
-
-
-
-
-
     head: "د. أحمد محمد الشيخ",
     members: 9,
     status: "active",
@@ -318,16 +282,6 @@ export const MOCK_COMMITTEES: Committee[] = [
   },
   {
     id: "com2",
-
-
-
-
-
-
-
-
-
-
     nameAr: "لجنة الابتكار",
     nameEn: "Innovation Committee",
     type: "تقنية",
@@ -348,16 +302,6 @@ export const MOCK_COMMITTEES: Committee[] = [
     members: 5,
     status: "active",
     formedAt: "2023-01-01",
-
-
-
-
-
-
-
-
-
-
     mandate: "مراجعة طلبات العضوية واعتمادها",
     meetingsCount: 30,
     decisionsCount: 234,
@@ -368,16 +312,6 @@ export const MOCK_COMMITTEES: Committee[] = [
     nameEn: "Finance Committee",
     type: "مالية",
     head: "أ. محمد الجفيري",
-
-
-
-
-
-
-
-
-
-
     members: 4,
     status: "active",
     formedAt: "2023-01-01",
@@ -388,14 +322,6 @@ export const MOCK_COMMITTEES: Committee[] = [
 ];
 
 export const MOCK_LIBRARY: LibraryItem[] = [
-
-
-
-
-
-
-
-
   {
     id: "l1",
     titleAr: "أسس البحث العلمي في العلوم التطبيقية",
