@@ -1,0 +1,28 @@
+[functions.brains-owner-accounts]
+verify_jwt = false
+# JWT and owner permission are validated inside the function.
+
+[functions.brains-ai-chat]
+verify_jwt = false
+# Every request validates the authenticated user inside the function.
+
+[functions.brains-public-config]
+verify_jwt = false
+# This endpoint must be readable before a user signs in.
+
+[functions.brains-reader]
+verify_jwt = false
+# Public reads check publication; protected resources validate the user session.
+
+[functions.brains-contact-reply]
+verify_jwt = false
+# Every operation checks the current owner session.
+
+[functions.brains-backup]
+verify_jwt = false
+# Owner session or server-only scheduler token is validated inside the function.
+
+[functions.brains-instagram]
+verify_jwt = false
+# OAuth callbacks and scheduled requests have no Supabase user JWT.
+# Every other action verifies the user session and owner role inside the function.
