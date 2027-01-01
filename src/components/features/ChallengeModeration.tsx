@@ -1,0 +1,9 @@
+import { EyeOff,CheckCircle2 } from 'lucide-react';
+import { useCmsMutation } from '@/hooks/useCms';
+import { checked,supabase } from '@/lib/api';
+import { formatMoment } from '@/lib/community';
+import type { ChallengeEntry } from '@/types/community';
+import WorkAssetsView from '@/components/features/WorkAssetsView';
+interface Props {entries:ChallengeEntry[]}
+import { confirmSite } from '@/lib/confirm';
+export default function ChallengeModeration({entries}:Props){const change=useCmsMutation((p:{id:string;hidden?:boolean;eligible?:boolean})=>{const {id,...data}=p;return supabase.from('brains_challenge_entries').update(data).eq('id',id).select().single().then(checked);});return <section className="editor-panel"><h2>مراجعة الإجابات والتعليقات</h2><p>اعتمد استيفاء شروط كل إجابة قبل إدخالها في اختيار الفائزين. الحذف يحجب التعليق ويحفظ سجل التدقيق.</p>{!entries.length&&<p className="site-empty">لا توجد مشاركات حتى الآن.</p>}{entries.map(e=><article className="challenge-comment" key={e.id}><h3>{e.display_name} · {e.kind==='answer'?'إجابة':'تعليق'}</h3><p>{formatMoment(e.created_at)}{e.hidden?' · مخفي':''}</p><p className="long-copy">{e.body}</p><WorkAssetsView assets={e.assets} title="مرفق المشاركة" kind="document"/><div className="row-actions">{e.kind==='answer'&&<button className="btn-outline" disabled={change.isPending} onClick={()=>change.mutate({id:e.id,eligible:!e.eligible})}><CheckCircle2 size={18}/>{e.eligible?'إلغاء استيفاء الشروط':'اعتماد استيفاء الشروط'}</button>}<button className="btn-outline" disabled={change.isPending} onClick={()=>{if(e.hidden)change.mutate({id:e.id,hidden:false});else confirmSite('إخفاء هذا التعليق مع حفظ السجل؟',()=>change.mutate({id:e.id,hidden:true}));}}><EyeOff size={18}/>{e.hidden?'إظهار':'إخفاء / حذف من العرض'}</button></div></article>)}</section>;}
