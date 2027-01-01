@@ -1,0 +1,13 @@
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useApp } from '@/contexts/AppContext';
+import { useCmsMutation } from '@/hooks/useCms';
+import { submitEntry } from '@/lib/community';
+import type { YoungAsset } from '@/types/management';
+import PortfolioUpload from '@/components/forms/PortfolioUpload';
+const schema=z.object({display_name:z.string().trim().min(2,'اكتب اسم العرض').max(80),body:z.string().trim().min(1,'اكتب المشاركة').max(6000),kind:z.enum(['answer','comment']),assets:z.array(z.custom<YoungAsset>()).max(5,'خمسة مرفقات كحد أقصى')});
+interface Props {id:string;allowAttachments:boolean;closed:boolean}
+export default function ChallengeEntryForm({id,allowAttachments,closed}:Props){const {currentUser}=useApp();const form=useForm<z.infer<typeof schema>>({resolver:zodResolver(schema),defaultValues:{display_name:currentUser?.fullNameAr||'',body:'',kind:'answer',assets:[]}});const save=useCmsMutation((v:z.infer<typeof schema>)=>submitEntry(id,v.kind,v.display_name,v.body,v.assets),()=>{form.reset({...form.getValues(),body:'',assets:[]});});
+ return <form id="participate" className="admin-form challenge-entry-form" onSubmit={form.handleSubmit(v=>save.mutate(v))}><h2>شارك في التحدي</h2><p>استخدم اسم عرض لا يكشف معلومات خاصة. إجابة واحدة لكل مشارك، والتعليقات لا تدخل سحب الفائزين.</p><fieldset disabled={closed||save.isPending} className="admin-form"><div className="form-two"><label>اسم العرض<input {...form.register('display_name')}/></label><label>نوع المشاركة<select {...form.register('kind')}><option value="answer">إجابة تدخل مراجعة المشاركات</option><option value="comment">تعليق للمناقشة</option></select></label></div><label>إجابتك أو تعليقك<textarea rows={4} {...form.register('body')}/></label>{allowAttachments&&<><PortfolioUpload bucket="brains-challenge-files" catalog={false} label="إرفاق صورة أو PDF أو Word — 10MB" accept="image/jpeg,image/png,image/webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onUploaded={assets=>form.setValue('assets',[...form.getValues('assets'),...assets])}/>{form.watch('assets').map((asset,i)=><p key={asset.url}>{asset.label} <button className="btn-outline" type="button" onClick={()=>form.setValue('assets',form.getValues('assets').filter((_,index)=>index!==i))}>إزالة من الإجابة</button></p>)}</>}{Object.entries(form.formState.errors).map(([key,error])=><p className="field-error" role="alert" key={key}>{error?.message}</p>)}<button className="btn-primary" disabled={closed||save.isPending}>إرسال المشاركة</button></fieldset>{closed&&<p className="site-notice">المشاركة مغلقة أو لم تبدأ بعد.</p>}</form>;
+}
