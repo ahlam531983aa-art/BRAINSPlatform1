@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-11",
+  "backend": "https://gzageewyodjtpzfjgzag.backend.onspace.ai",
+  "preservation_snapshot": {"members": 0, "events": 0, "courses": 5, "researchers": 0, "cms_items": 0, "publications": 0, "board_profiles": 0},
+  "existing_records_deleted_by_session": false,
+  "existing_records_updated_by_session": false,
+  "new_official_seed_records": {"board": 9, "credits": 1},
+  "seed_behavior": "Materialize approved names for the authorized owner on first administration visit; subsequent owner edits are preserved.",
+  "executed_database_security_tests": {"anonymous_select_profiles": "denied", "anonymous_update_course": "denied", "authenticated_non_owner_write": "not run because no disposable member session was available", "owner_write": "pending owner session"},
+  "portfolio_write_tests": {"implemented": ["create/read/update/archive/restore works", "ordered portfolio assets", "PDF/Office/image upload validation", "comments and reactions", "reader settings"], "executed_by_session": false},
+  "browser_tests": {"child_creation": "not run: child accounts require a connected cloud account", "local_storage_reload": "not applicable to backend records"},
+  "limitations": ["No download or print controls in the PDF reader; browser content capture cannot be completely prevented.", "Office documents have text previews; provide PDF for faithful layout.", "Files are limited to 10MB per upload, with no fixed number of works or assets in the data model.", "Account removal is an archive plus login suspension, preserving existing related data.", "Section removal archives its presentation rather than destroying route/content records."]
+}
