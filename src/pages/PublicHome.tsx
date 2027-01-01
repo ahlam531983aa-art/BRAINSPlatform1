@@ -1,0 +1,11 @@
+import { useEffect } from 'react';
+import { useSiteSettings } from '@/hooks/useCms';
+import { useSections } from '@/hooks/useSections';
+import { useApp } from '@/contexts/AppContext';
+import { HOME_BLOCKS,useHomeCatalog } from '@/constants/homeBlocks';
+import { HomeTitleProvider } from '@/contexts/HomeTitleContext';
+import HomeHero from '@/components/features/HomeHero';
+import HomeVideo from '@/components/features/HomeVideo';
+import { safeUrl } from '@/lib/api';
+import { Link } from 'react-router-dom';
+export default function PublicHome(){const {t,language}=useApp();const {data}=useSiteSettings();const registry=useSections();const defaults=useHomeCatalog();useEffect(()=>{document.title=t('BRAINS | الجمعية البحرينية للباحثين والمخترعين','BRAINS | Bahrain Society of Researchers and Inventors');},[t]);const order=[...new Set([...(data?.section_order||Object.keys(HOME_BLOCKS)),...Object.keys(HOME_BLOCKS)])];const blocks=order.filter(id=>id in HOME_BLOCKS).map((id,index)=>({id,index,section:registry.data?.find(s=>s.id===id)})).filter(({id,section})=>section?section.on_home&&section.visible&&!section.archived:!['board'].includes(id)&&!(data?.hidden_sections||[]).includes(id));const custom=(registry.data||[]).filter(s=>s.source==='custom'&&s.on_home&&s.visible&&!s.archived);return <main id="main-content" className="brains-site"><HomeHero/><HomeVideo/>{[...blocks.map(b=>({...b,custom:false})),...custom.map(section=>({id:section.id,index:section.sort_order,section,custom:true}))].sort((a,b)=>(a.section?.sort_order??a.index)-(b.section?.sort_order??b.index)).map(({id,section,custom:isCustom})=>isCustom?<section key={id} className="site-container home-section"><div className="content-details">{section?.image_url&&<img className="detail-cover" src={safeUrl(section.image_url)} alt={section.title_ar}/>}<h2>{language==='ar'?section?.title_ar:section?.title_en||section?.title_ar}</h2><p className="long-copy">{section?.body}</p><Link className="site-link" to={section?.path||'/'}>{t('اقرأ المزيد','Read more')}</Link></div></section>:<HomeTitleProvider key={id} title={section&&section.title_ar!==defaults.find(s=>s.id===id)?.title_ar?(language==='ar'?section.title_ar:section.title_en||section.title_ar):undefined}>{HOME_BLOCKS[id as keyof typeof HOME_BLOCKS]}</HomeTitleProvider>)}</main>;}
