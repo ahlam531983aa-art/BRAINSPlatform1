@@ -1,0 +1,17 @@
+import { useApp } from '@/contexts/AppContext';
+import { useQuery } from '@tanstack/react-query';
+import { Share2,Copy,RotateCcw } from 'lucide-react';
+import { toast } from 'sonner';
+import { checked,supabase } from '@/lib/api';
+import { useCmsMutation } from '@/hooks/useCms';
+import type { WorkShare } from '@/types/community';
+interface Props {workId:string;owner?:boolean}
+import { confirmSite } from '@/lib/confirm';
+export default function WorkShareControl({workId,owner=false}:Props){
+ const {t}=useApp();const query=useQuery({queryKey:['cms','work-share',workId,owner],queryFn:async()=>owner?checked(await supabase.from('brains_work_shares').select('token,enabled,visibility').eq('work_id',workId).maybeSingle()) as WorkShare|null:await supabase.rpc('brains_public_work_share',{wid:workId}).then(checked).then(token=>token?{token:String(token),enabled:true,visibility:'public' as const}:null),refetchInterval:10000});
+ const save=useCmsMutation((p:{active:boolean;mode:string;rotate?:boolean})=>supabase.rpc('brains_set_work_share',{work:workId,...p,rotate:p.rotate||false}).then(checked));
+ const share=query.data;const link=share?.enabled?`${window.location.origin}/society/shared/${share.token}`:'';
+ async function copy(){try{await navigator.clipboard.writeText(link);toast.success(t('تم نسخ رابط العمل المستقل','Work link copied'));}catch{toast.error(t('تعذر النسخ؛ انسخ الرابط من الحقل','Copy failed; copy the URL from the field'));}}
+ async function deviceShare(){try{if(navigator.share)await navigator.share({title:t('عمل إبداعي — BRAINS','Creative work — BRAINS'),url:link});else await copy();}catch(error){if(error instanceof Error&&error.name!=='AbortError')toast.error(t('تعذرت المشاركة؛ استخدم نسخ الرابط','Sharing failed; use Copy link'));}}
+ return <div className="work-sharing">{owner&&<><label className="checkbox-label"><input type="checkbox" disabled={save.isPending} checked={Boolean(share?.enabled)} onChange={e=>save.mutate({active:e.target.checked,mode:share?.visibility||'link'})}/>{t('تفعيل رابط مستقل (يتطلب موافقة ولي الأمر)','Enable independent link (guardian consent required)')}</label><label>{t('خصوصية العمل','Work privacy')}<select value={share?.visibility||'link'} disabled={save.isPending} onChange={e=>save.mutate({active:Boolean(share?.enabled),mode:e.target.value})}><option value="link">{t('لأصحاب الرابط فقط — لا يظهر في بقية الملف','Link only — not visible in the rest of the profile')}</option><option value="public">{t('عام وقابل للمشاركة','Public and shareable')}</option></select></label>{share?.enabled&&<button type="button" className="btn-outline" disabled={save.isPending} onClick={()=>{confirmSite(t('إلغاء الرابط الحالي وإنشاء رابط جديد؟','Revoke this link and create a new link?'),()=>save.mutate({active:true,mode:share.visibility,rotate:true}));}}><RotateCcw size={16}/>{t('إلغاء الرابط القديم','Revoke old link')}</button>}{query.error&&<p role="alert" className="field-error">{query.error.message}</p>}</>}{link&&<><label className="share-link-label">{t('رابط العمل','Work URL')}<input dir="ltr" readOnly value={link}/></label><div className="row-actions"><button type="button" className="btn-outline" onClick={()=>void deviceShare()}><Share2 size={18}/>{t('مشاركة','Share')}</button><button type="button" className="btn-outline" onClick={()=>void copy()}><Copy size={18}/>{t('نسخ الرابط','Copy link')}</button><a className="btn-outline" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${encodeURIComponent(link)}`}>WhatsApp</a></div></>}</div>;
+}

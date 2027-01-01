@@ -1,0 +1,7 @@
+import { useQuery } from '@tanstack/react-query';
+import { checked,supabase } from '@/lib/api';
+import { useApp } from '@/contexts/AppContext';
+import { useCmsMutation } from '@/hooks/useCms';
+interface Props {itemId:string}
+interface Entry {favorite:boolean;reading:boolean}
+export default function ReadingListControl({itemId}:Props){const {currentUser,t}=useApp();const query=useQuery({queryKey:['cms','reading-list-item',currentUser?.id,itemId],enabled:!!currentUser,queryFn:async()=>checked(await supabase.from('brains_reading_list').select('favorite,reading').eq('user_id',currentUser!.id).eq('item_id',itemId).maybeSingle()) as Entry|null});const save=useCmsMutation(async(patch:Partial<Entry>)=>checked(await supabase.from('brains_reading_list').upsert({user_id:currentUser!.id,item_id:itemId,favorite:query.data?.favorite||false,reading:query.data?.reading||false,...patch}).select().single()));if(!currentUser)return null;return <div className="row-actions"><button className="btn-outline" aria-pressed={!!query.data?.favorite} disabled={save.isPending} onClick={()=>save.mutate({favorite:!query.data?.favorite})}>{t(query.data?.favorite?'إزالة من المفضلة':'إضافة للمفضلة',query.data?.favorite?'Remove favorite':'Add favorite')}</button><button className="btn-outline" aria-pressed={!!query.data?.reading} disabled={save.isPending} onClick={()=>save.mutate({reading:!query.data?.reading})}>{t(query.data?.reading?'إزالة من قائمة القراءة':'أضف لقائمة القراءة',query.data?.reading?'Remove from reading list':'Add to reading list')}</button></div>;}

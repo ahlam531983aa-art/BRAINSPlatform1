@@ -1,0 +1,3 @@
+import type { YoungChild } from '@/types/management';
+export function normalizeYoungText(value:string){return value.normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').toLocaleLowerCase().trim();}
+export function filterYoung(children:YoungChild[],params:URLSearchParams){const q=normalizeYoungText(params.get('q')||'');const country=params.get('country')||'';const talent=params.get('talent')||'';return children.filter(child=>child.published&&child.guardian_consent&&(!q||normalizeYoungText([child.name,child.name_en,child.talents,child.country].join(' ')).includes(q))&&(!country||child.country.trim()===country)&&(!talent||child.talents.split(/[,،;؛\n]+/).map(t=>t.trim()).includes(talent)));}

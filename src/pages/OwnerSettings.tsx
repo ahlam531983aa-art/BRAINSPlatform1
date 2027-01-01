@@ -1,0 +1,13 @@
+import { useSearchParams,Link } from 'react-router-dom';
+import HomeVideoSettings from '@/components/forms/HomeVideoSettings';
+import YoungGamesSettings from '@/components/forms/YoungGamesSettings';
+import { UserRound,Shield,Bell,Palette,Users,Crown,Database,Settings } from 'lucide-react';
+import CmsProfile from '@/pages/CmsProfile';
+import CmsPeople from '@/pages/CmsPeople';
+import OwnerAccounts from '@/components/features/OwnerAccounts';
+import OwnerSecurity from '@/components/forms/OwnerSecurity';
+import OwnerPreferencePanel from '@/components/forms/OwnerPreferencePanel';
+import SectionVisibility from '@/components/features/SectionVisibility';
+import { useApp } from '@/contexts/AppContext';
+const TABS=[{id:'profile',ar:'الملف الشخصي',en:'Profile',Icon:UserRound},{id:'security',ar:'الأمان',en:'Security',Icon:Shield},{id:'notifications',ar:'الإشعارات',en:'Notifications',Icon:Bell},{id:'appearance',ar:'المظهر',en:'Appearance',Icon:Palette},{id:'users',ar:'إدارة المستخدمين',en:'User management',Icon:Users},{id:'board',ar:'مجلس الإدارة',en:'Board of directors',Icon:Crown},{id:'system',ar:'النظام',en:'System',Icon:Database}];
+export default function OwnerSettings(){const {t}=useApp();const [params,setParams]=useSearchParams();const tab=params.get('tab')||'users';return <div className="owner-studio"><div className="studio-heading"><div><h1><Settings/>{t('الإعدادات والإدارة','Settings & management')}</h1><p>{t('إدارة الملف الشخصي والأمان والمستخدمين ومجلس الإدارة وإعدادات المنصة.','Manage profile, security, users, board and platform settings.')}</p></div></div><div className="settings-layout"><nav className="settings-nav" aria-label={t('أقسام إعدادات المالك','Owner settings sections')}>{TABS.map(({id,ar,en,Icon})=><button key={id} className={tab===id?'active':''} aria-pressed={tab===id} onClick={()=>setParams({tab:id})}><Icon size={18}/>{t(ar,en)}</button>)}</nav><div className="settings-panel">{tab==='profile'?<CmsProfile/>:tab==='security'?<OwnerSecurity/>:tab==='notifications'?<OwnerPreferencePanel mode="notifications"/>:tab==='appearance'?<OwnerPreferencePanel mode="appearance"/>:tab==='board'?<CmsPeople/>:tab==='system'?<section className="settings-content"><h2>{t('إعدادات النظام','System settings')}</h2><SectionVisibility id="join"/><HomeVideoSettings/><YoungGamesSettings/><div className="row-actions"><Link className="btn-outline" to="/admin/cms">{t('إعدادات المنصة والهوية','Platform & identity settings')}</Link><Link className="btn-outline" to="/admin/settings#membership-types">{t('أنواع العضوية','Membership types')}</Link><Link className="btn-outline" to="/admin/backup">{t('النسخ والاستعادة','Backup & restore')}</Link></div></section>:<OwnerAccounts/>}</div></div></div>;}

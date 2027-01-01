@@ -1,0 +1,5 @@
+import { useSiteSettings } from '@/hooks/useCms';
+import { safeUrl } from '@/lib/api';
+import { useApp } from '@/contexts/AppContext';
+import VideoPlayer from '@/components/features/VideoPlayer';
+export default function HomeVideo(){const {data}=useSiteSettings();const {t,language}=useApp();if(data?.home_video_enabled!=='yes'||!data.home_video_url)return null;const lang=language==='ar'?'ar':'en';const title=String(data[`home_video_title_${lang}`]||t('لمحة من BRAINS','A glimpse of BRAINS'));const description=String(data[`home_video_description_${lang}`]||'');return <section className={`site-container home-section home-video-section ${data.home_video_size==='medium'?'video-medium':''}`} aria-label={title}><h2>{title}</h2>{description&&<p className="long-copy">{description}</p>}<VideoPlayer key={`${data.home_video_url}:${data.home_video_mode}`} url={String(data.home_video_url)} poster={safeUrl(String(data.home_video_poster||''))} title={title} ambient={data.home_video_mode==='ambient'} loop={data.home_video_loop==='yes'}/></section>;}

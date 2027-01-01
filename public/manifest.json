@@ -1,0 +1,21 @@
+{
+  "name": "BRAINS - الجمعية البحرينية للباحثين والمخترعين",
+  "short_name": "BRAINS",
+  "description": "منصة الجمعية البحرينية للباحثين والمخترعين - Bahrain Researchers And Inventors Society",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071A34",
+  "theme_color": "#1B6CB5",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["research", "education", "productivity"],
+  "lang": "ar",
+  "dir": "rtl"
+}

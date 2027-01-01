@@ -1,0 +1,8 @@
+@media(min-width:640px) and (max-width:1023px) {
+ .brains-site .nav-inner { flex-direction:column; align-items:stretch; padding-block:8px; }
+ .brains-site .mobile-toggle { display:flex; align-items:center; gap:8px; min-height:44px; font-weight:600; }
+ .brains-site .main-links { display:none; flex-direction:column; align-items:stretch; gap:8px; }
+ .brains-site .main-links.is-open { display:flex; }
+ .brains-site .main-links > a:not(.site-button) { font-size:16px; border-bottom:1px solid hsl(var(--site-line)); }
+ .brains-site .more-navigation > div { position:static; width:100%; max-height:320px; box-shadow:none; }
+}

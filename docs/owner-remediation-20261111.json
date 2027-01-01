@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-11",
+  "backend": "OnSpace Cloud",
+  "implemented": [
+    "Preserve editor forms across same-user SIGNED_IN and TOKEN_REFRESHED events",
+    "Prevent form submission during media or consent uploads",
+    "Use supplied responsive banners with owner-controlled persistent replacements",
+    "Owner-only validated people persistence that reveals the published section",
+    "Save explicitly edited settings instead of overwriting unrelated configuration",
+    "Never persist bundled deployment asset paths into editable settings defaults",
+    "Real password-backed accounts with email OTP activation and member linking",
+    "Inline OTP and password account setup before membership application",
+    "Owner-only guardian consent history and private document storage",
+    "Latest consent scope enforced for public child and work visibility",
+    "Published-child search and responsive URL-based country and talent filters",
+    "In-site reader without download or print controls and with keyboard-accessible modal",
+    "Updated explicit owner-run sandbox tests using consent validation"
+  ],
+  "actual_read_only_checks": {
+    "owner_tables_rls": true,
+    "consent_document_bucket_private": true,
+    "reader_bucket_private": true,
+    "anon_cannot_read_consent_history": true,
+    "anon_cannot_save_children": true,
+    "anon_cannot_replace_banners": true,
+    "anon_cannot_edit_people": true,
+    "anon_cannot_patch_settings": true,
+    "required_functions_present": 7
+  },
+  "observed_counts_before_and_after": {
+    "members": 0,
+    "children": 0,
+    "consents": 0,
+    "people": 0,
+    "cms_items": 0,
+    "owner_roles": 0
+  },
+  "verification_limits": {
+    "browser_upload_tested": false,
+    "password_login_and_otp_tested": false,
+    "owner_write_test_executed": false,
+    "build_command_executed": false,
+    "reason": "No authenticated owner account or browser execution tooling was available in this session. Checks were read-only database inspections and code review; sandbox test code is provided for explicit owner execution."
+  },
+  "data_protection": "No existing user data was updated or deleted through SQL tools; no owner identity was fabricated or replaced.",
+  "reader_limit": "Removing download and print controls cannot prevent screenshots, network inspection, or other copying of displayed browser content."
+}

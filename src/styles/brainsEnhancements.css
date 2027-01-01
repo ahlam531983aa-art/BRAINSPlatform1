@@ -1,0 +1,4 @@
+/* Preserve the supplied banner's left visual and right reading area in both languages. */
+@media(min-width:640px){[dir='ltr'] .home-hero .hero-content{justify-content:flex-end;}}
+/* Archive controls cannot execute local saves; the archive remains readable. */
+[aria-label^='أرشيف مرجعي'] button,[aria-label^='Read-only reference'] button{opacity:.5;}

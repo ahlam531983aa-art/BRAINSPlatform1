@@ -1,0 +1,1 @@
+export const WORK_EN:Record<string,string>={story:'Story',book:'Book',game:'Game',app:'App / platform',video:'Video',design:'Image / design',project:'Project',document:'Document',participation:'Event participation',award:'Recognition / certificate'};

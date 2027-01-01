@@ -1,0 +1,7 @@
+import { z } from 'zod';
+export const CONSENT_SCOPES = [{value:'profile',label:'الاسم والنبذة والمواهب'}, {value:'photo',label:'الصورة الشخصية'}, {value:'works',label:'الأعمال والملفات والمشاركات'}] as const;
+export const childSchema=z.object({
+ name:z.string().trim().min(2,'الاسم مطلوب').max(160),name_en:z.string(),age:z.union([z.literal(''),z.coerce.number().int().min(1).max(18)]),country:z.string(),honorary_title:z.string(),bio:z.string().max(6000),talents:z.string(),interests:z.string(),skills:z.string(),image_url:z.string().refine(v=>!v||/^https:\/\//.test(v),'أدخل رابط صورة HTTPS'),sort_order:z.coerce.number().int(),published:z.boolean(),featured:z.boolean(),record_consent:z.boolean(),
+ consent:z.object({guardian_name:z.string().max(160),agreed_on:z.string(),scopes:z.array(z.enum(['profile','photo','works'])),document_path:z.string(),notes:z.string().max(4000)})
+}).superRefine((v,ctx)=>{if(!v.record_consent)return;if(v.consent.guardian_name.trim().length<2)ctx.addIssue({code:'custom',path:['consent','guardian_name'],message:'اسم ولي الأمر مطلوب'});if(!/^\d{4}-\d{2}-\d{2}$/.test(v.consent.agreed_on)||v.consent.agreed_on>new Date().toISOString().slice(0,10))ctx.addIssue({code:'custom',path:['consent','agreed_on'],message:'اختر تاريخ موافقة صحيحًا لا يتجاوز اليوم'});if(!v.consent.scopes.length)ctx.addIssue({code:'custom',path:['consent','scopes'],message:'حدد نطاق الموافقة'});});
+export type YoungChildValues=z.input<typeof childSchema>;
