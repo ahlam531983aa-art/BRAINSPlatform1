@@ -1,0 +1,2 @@
+import { checked,supabase } from '@/lib/api';
+export async function loadRows<T>(table:string,filters:Record<string,string|boolean>={},order='sort_order',select='*'):Promise<T[]>{const rows:T[]=[];for(let offset=0;;offset+=500){let query=supabase.from(table).select(select).order(order).order('id').range(offset,offset+499);for(const [key,value] of Object.entries(filters))query=query.eq(key,value);const page=checked(await query)||[];rows.push(...page as T[]);if(page.length<500)break;}return rows;}
